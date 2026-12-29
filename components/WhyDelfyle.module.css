@@ -1,0 +1,1002 @@
+.section {
+  position: relative;
+  margin: 0;
+  padding: 88px 0;
+  border-radius: 28px;
+  border: 0;
+  background: linear-gradient(165deg, #fff5fa 0%, #f1e6fb 55%, #ffeef7 100%);
+  overflow-x: clip;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.bento {
+  margin-top: 52px;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px;
+  border-radius: 26px;
+  border: 1px solid rgba(123, 0, 71, 0.12);
+  background-color: #ffffff;
+  overflow: hidden;
+}
+
+.cardEndToEnd {
+  grid-column: span 7;
+}
+
+.cardExpert {
+  grid-column: span 5;
+}
+
+.cardThird {
+  grid-column: span 4;
+}
+
+.tintRose {
+  background-image: linear-gradient(145deg, rgba(255, 224, 239, 0.48) 0%, rgba(255, 255, 255, 0) 68%);
+}
+
+.tintLilac {
+  background-image: linear-gradient(145deg, rgba(235, 222, 252, 0.56) 0%, rgba(255, 255, 255, 0) 70%);
+}
+
+.tintBlush {
+  background-image: linear-gradient(145deg, rgba(255, 230, 240, 0.55) 0%, rgba(255, 255, 255, 0) 70%);
+}
+
+.tintViolet {
+  background-image: linear-gradient(145deg, rgba(229, 219, 251, 0.52) 0%, rgba(255, 255, 255, 0) 70%);
+}
+
+.tintPetal {
+  background-image: linear-gradient(145deg, rgba(255, 226, 237, 0.5) 0%, rgba(244, 234, 252, 0.35) 55%, rgba(255, 255, 255, 0) 100%);
+}
+
+.cardCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cardTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.08;
+  color: #2a0a1c;
+}
+
+.cardDesc {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #5e384f;
+  max-width: 46ch;
+}
+
+/* ---------------- Visual 1: End-to-end (4.8s synced loop) ---------------- */
+.visualEndToEnd {
+  min-height: 162px;
+  padding: 24px 28px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(123, 0, 71, 0.09);
+  display: flex;
+  align-items: center;
+}
+
+.journeyTrack {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.journeyLineBase,
+.journeyLineFill {
+  position: absolute;
+  top: 16px;
+  left: 42px;
+  right: 42px;
+  height: 3px;
+  border-radius: 999px;
+}
+
+.journeyLineBase {
+  background: rgba(123, 0, 71, 0.14);
+}
+
+.journeyLineFill {
+  background: linear-gradient(90deg, #7b0047 0%, #b40068 55%, #e30077 100%);
+  transform-origin: left center;
+  animation: endToEndLine 4.8s cubic-bezier(0.32, 0.08, 0.24, 1) infinite;
+}
+
+.journeyStep {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 84px;
+}
+
+.journeyDot {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid rgba(123, 0, 71, 0.22);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.journeyDot::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.94);
+  pointer-events: none;
+}
+
+.journeyDot svg {
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+.journeyStep1 .journeyDot::before {
+  background: #7b0047;
+  animation: dotStep1Overlay 4.8s ease infinite;
+}
+
+.journeyStep1 .journeyDot svg {
+  animation: dotStep1Icon 4.8s ease infinite;
+}
+
+.journeyStep2 .journeyDot::before {
+  background: #b40068;
+  animation: dotStep2Overlay 4.8s ease infinite;
+}
+
+.journeyStep2 .journeyDot svg {
+  animation: dotStep2Icon 4.8s ease infinite;
+}
+
+.journeyStep3 .journeyDot::before {
+  background: #e30077;
+  animation: dotStep3Overlay 4.8s ease infinite;
+}
+
+.journeyStep3 .journeyDot svg {
+  animation: dotStep3Icon 4.8s ease infinite;
+}
+
+@keyframes endToEndLine {
+  0%,
+  8% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  37% {
+    transform: scaleX(0.5);
+    opacity: 1;
+  }
+  66%,
+  84% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  94% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+  95%,
+  100% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+}
+
+@keyframes dotStep1Overlay {
+  0%,
+  6% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  8%,
+  84% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  94%,
+  100% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+@keyframes dotStep1Icon {
+  0%,
+  6% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  8%,
+  84% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  94%,
+  100% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes dotStep2Overlay {
+  0%,
+  34% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  37%,
+  84% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  94%,
+  100% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+@keyframes dotStep2Icon {
+  0%,
+  34% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  37%,
+  84% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  94%,
+  100% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes dotStep3Overlay {
+  0%,
+  63% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  66%,
+  84% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  94%,
+  100% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+@keyframes dotStep3Icon {
+  0%,
+  63% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  66%,
+  84% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  94%,
+  100% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+.journeyLabel {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #4f203b;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* ---------------- Visual 2: Expert team (interactive hover/focus, NO loop) ---------------- */
+.visualTeam {
+  min-height: 162px;
+  padding: 20px 18px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(123, 0, 71, 0.09);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.avatarCluster {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.miniAvatar {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  margin-left: -10px;
+  padding: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2.5px solid #ffffff;
+  background: #f4eefb;
+  cursor: pointer;
+  transform: scale(1);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease;
+}
+
+.miniAvatar:first-child {
+  margin-left: 0;
+}
+
+.miniAvatar:hover,
+.miniAvatar:focus-visible,
+.miniAvatarActive {
+  transform: scale(1.22);
+  border-color: #b40068;
+  outline: none;
+}
+
+.miniAvatarImg {
+  object-fit: cover;
+  object-position: 54% 34%;
+  transform: scale(1.38);
+  pointer-events: none;
+}
+
+.memberCaptionSlot {
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.memberCaption {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  line-height: 1.25;
+}
+
+.memberCaptionName {
+  font-size: 13px;
+  font-weight: 600;
+  color: #2a0a1c;
+}
+
+.memberCaptionRole {
+  font-size: 11.5px;
+  color: #7b0047;
+  font-weight: 500;
+}
+
+.roleStrip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(123, 0, 71, 0.14);
+  background: #fff7fb;
+  font-size: 12px;
+  font-weight: 600;
+  color: #7b0047;
+}
+
+.roleSep {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #e30077;
+}
+
+/* ---------------- Visual 3: Pan-India (single unclipped SVG spinning CW/CCW) ---------------- */
+.visualMap {
+  position: relative;
+  min-height: 184px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(123, 0, 71, 0.09);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.mapSvg {
+  display: block;
+  width: 260px;
+  height: 180px;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.ringGroupInner {
+  transform-box: view-box;
+  transform-origin: 130px 90px;
+  animation: ringSpinCW 22s linear infinite;
+}
+
+.ringGroupOuter {
+  transform-box: view-box;
+  transform-origin: 130px 90px;
+  animation: ringSpinCCW 32s linear infinite;
+}
+
+@keyframes ringSpinCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ringSpinCCW {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.hubPin {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #7b0047;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------------- Visual 4: Confidential (3.6s loop: close -> tick -> open) ---------------- */
+.visualLock {
+  position: relative;
+  min-height: 184px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(123, 0, 71, 0.09);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.docBase {
+  width: 96px;
+  height: 112px;
+  padding: 16px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(123, 0, 71, 0.16);
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.docHeaderLine {
+  width: 44%;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(123, 0, 71, 0.28);
+}
+
+.docLine {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(123, 0, 71, 0.12);
+}
+
+.docLineShort {
+  width: 70%;
+}
+
+.lockClasp {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(26px, 24px);
+}
+
+.lockShackle {
+  width: 20px;
+  height: 14px;
+  border: 3px solid #7b0047;
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  margin-bottom: -4px;
+  transform-origin: right bottom;
+  animation: shackleLoop 3.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.lockBody {
+  position: relative;
+  z-index: 1;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #7b0047;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ffffff;
+  overflow: hidden;
+}
+
+.lockBody::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #b40068;
+  opacity: 0;
+  pointer-events: none;
+  animation: lockBodyTone 3.6s ease infinite;
+}
+
+.lockIconSwap,
+.tickIconSwap {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lockIconSwap {
+  animation: showLockIcon 3.6s ease infinite;
+}
+
+.tickIconSwap {
+  animation: showTickIcon 3.6s ease infinite;
+}
+
+@keyframes shackleLoop {
+  0%,
+  16% {
+    transform: translateY(-9px);
+  }
+  30%,
+  72% {
+    transform: translateY(0);
+  }
+  88%,
+  100% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes lockBodyTone {
+  0%,
+  34% {
+    opacity: 0;
+  }
+  42%,
+  70% {
+    opacity: 1;
+  }
+  84%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes showLockIcon {
+  0%,
+  34% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  42%,
+  70% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  80%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes showTickIcon {
+  0%,
+  36% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  44%,
+  70% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+/* ---------------- Visual 5: Paperless (3.8s loop: paper travels along line -> PDF) ---------------- */
+.visualPaperless {
+  min-height: 184px;
+  padding: 20px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(123, 0, 71, 0.09);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.paperLane {
+  position: relative;
+  width: 218px;
+  height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.laneBase,
+.laneFill {
+  position: absolute;
+  left: 56px;
+  right: 68px;
+  top: 50%;
+  height: 3px;
+  margin-top: -1.5px;
+  border-radius: 999px;
+}
+
+.laneBase {
+  background: rgba(123, 0, 71, 0.14);
+}
+
+.laneFill {
+  background: linear-gradient(90deg, #7b0047 0%, #e30077 100%);
+  transform-origin: left center;
+  animation: paperLineFill 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.paperOrigin {
+  position: relative;
+  z-index: 1;
+  width: 62px;
+  height: 78px;
+  border-radius: 10px;
+  border: 1px dashed rgba(123, 0, 71, 0.3);
+  background: #fff7fb;
+  color: #9e4b77;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.sheetLine {
+  width: 34px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(123, 0, 71, 0.18);
+}
+
+.sheetLineShort {
+  width: 22px;
+}
+
+.paperMover {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  z-index: 3;
+  width: 28px;
+  height: 32px;
+  margin-top: -16px;
+  border-radius: 6px;
+  border: 1.5px solid #b40068;
+  background: #ffffff;
+  color: #b40068;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: paperTravel 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.digitalFile {
+  position: relative;
+  z-index: 2;
+  width: 74px;
+  height: 84px;
+  padding: 11px 10px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(180, 0, 104, 0.24);
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  animation: pdfHighlight 3.8s ease infinite;
+}
+
+.digitalFile::after {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  border: 1.5px solid #b40068;
+  opacity: 0;
+  pointer-events: none;
+  animation: pdfBorderGlow 3.8s ease infinite;
+}
+
+.digitalTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #b40068;
+}
+
+.digitalExt {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #7b0047;
+}
+
+.digitalMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.digitalBar {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(123, 0, 71, 0.14);
+}
+
+.digitalBarShort {
+  width: 66%;
+}
+
+@keyframes paperLineFill {
+  0%,
+  12% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  58%,
+  80% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  92%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+@keyframes paperTravel {
+  0%,
+  10% {
+    transform: translateX(0) scale(0.8);
+    opacity: 0;
+  }
+  18% {
+    transform: translateX(10px) scale(1);
+    opacity: 1;
+  }
+  54% {
+    transform: translateX(132px) scale(0.86);
+    opacity: 1;
+  }
+  64%,
+  100% {
+    transform: translateX(148px) scale(0.5);
+    opacity: 0;
+  }
+}
+
+@keyframes pdfHighlight {
+  0%,
+  50% {
+    transform: scale(0.96);
+  }
+  62%,
+  82% {
+    transform: scale(1.04);
+  }
+  94%,
+  100% {
+    transform: scale(0.96);
+  }
+}
+
+@keyframes pdfBorderGlow {
+  0%,
+  50% {
+    opacity: 0;
+  }
+  62%,
+  82% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Pause ALL keyframe loops when off-screen or tab hidden */
+.paused .journeyLineFill,
+.paused .journeyDot::before,
+.paused .journeyDot svg,
+.paused .ringGroupInner,
+.paused .ringGroupOuter,
+.paused .lockShackle,
+.paused .lockBody::before,
+.paused .lockIconSwap,
+.paused .tickIconSwap,
+.paused .laneFill,
+.paused .paperMover,
+.paused .digitalFile,
+.paused .digitalFile::after {
+  animation-play-state: paused;
+}
+
+.inView .journeyLineFill,
+.inView .journeyDot::before,
+.inView .journeyDot svg,
+.inView .ringGroupInner,
+.inView .ringGroupOuter,
+.inView .lockShackle,
+.inView .lockBody::before,
+.inView .lockIconSwap,
+.inView .tickIconSwap,
+.inView .laneFill,
+.inView .paperMover,
+.inView .digitalFile,
+.inView .digitalFile::after {
+  animation-play-state: running;
+}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 960px) {
+  .section {
+    padding: 72px 0;
+  }
+
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 38px;
+    gap: 16px;
+  }
+
+  .cardEndToEnd {
+    grid-column: span 2;
+  }
+
+  .cardExpert,
+  .cardThird {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 620px) {
+  .bento {
+    grid-template-columns: 1fr;
+  }
+
+  .cardEndToEnd,
+  .cardExpert,
+  .cardThird {
+    grid-column: span 1;
+  }
+
+  .card {
+    padding: 22px;
+  }
+
+  .visualEndToEnd {
+    padding: 20px 14px;
+  }
+
+  .journeyLineBase,
+  .journeyLineFill {
+    left: 26px;
+    right: 26px;
+  }
+
+  .journeyStep {
+    min-width: 0;
+  }
+
+  .journeyLabel {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journeyLineFill,
+  .journeyDot::before,
+  .journeyDot svg,
+  .ringGroupInner,
+  .ringGroupOuter,
+  .lockShackle,
+  .lockBody::before,
+  .lockIconSwap,
+  .tickIconSwap,
+  .laneFill,
+  .paperMover,
+  .digitalFile,
+  .digitalFile::after {
+    animation: none;
+  }
+}

@@ -1,0 +1,345 @@
+.section {
+  position: relative;
+  margin: 0;
+  background: #ffffff;
+}
+
+.tallWrapper {
+  position: relative;
+  height: 290vh;
+  border-radius: 0;
+  border: 0;
+  background: #ffffff;
+  overflow-x: clip;
+}
+
+.stickyInner {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 108px 0 36px;
+}
+
+.curveSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.headerWrap {
+  position: relative;
+  z-index: 2;
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto 30px;
+  padding: 0 24px;
+}
+
+.viewport {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  overflow-x: clip;
+  padding: 8px 0 12px;
+}
+
+.track {
+  display: flex;
+  gap: 26px;
+  padding: 0;
+  width: max-content;
+}
+
+.card {
+  position: relative;
+  flex: 0 0 auto;
+  width: 382px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 2px solid rgba(123, 0, 71, 0.12);
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.28s ease;
+}
+
+.cardCentered {
+  border-color: #b40068;
+}
+
+.cardTop {
+  padding: 24px 26px 20px;
+  color: #7b0047;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border-bottom: 1px solid rgba(123, 0, 71, 0.08);
+}
+
+.stageNum {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #7b0047;
+  opacity: 0.82;
+}
+
+.iconWrap {
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid rgba(123, 0, 71, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.iconImg {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+
+.cardBody {
+  padding: 24px 26px 26px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 14px;
+}
+
+.cardTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.06;
+  color: #2a0a1c;
+}
+
+.cardDesc {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #5b334a;
+}
+
+.serviceList {
+  list-style: none;
+  margin: 4px 0 8px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+/* Style B text and ArrowUpRight diagonal roll on service chips */
+.serviceLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: #fff4f9;
+  color: #4f1838;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.serviceLink:hover {
+  background: #ffe3f1;
+}
+
+.chipTextMask {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  height: 1.25em;
+  line-height: 1.25em;
+  flex: 1;
+  min-width: 0;
+}
+
+.chipTextStack {
+  display: flex;
+  flex-direction: column;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.chipTextItem {
+  display: block;
+  height: 1.25em;
+  line-height: 1.25em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.serviceLink:hover .chipTextStack,
+.serviceLink:focus-visible .chipTextStack {
+  transform: translate3d(0, -50%, 0);
+}
+
+.chipIconMask {
+  position: relative;
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.chipIconOut,
+.chipIconIn {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
+}
+
+.chipIconOut {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+.chipIconIn {
+  transform: translate3d(-115%, 115%, 0);
+  opacity: 0;
+}
+
+.serviceLink:hover .chipIconOut,
+.serviceLink:focus-visible .chipIconOut {
+  transform: translate3d(115%, -115%, 0);
+  opacity: 0;
+}
+
+.serviceLink:hover .chipIconIn,
+.serviceLink:focus-visible .chipIconIn {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+/* Tablet & Mobile horizontal finger-swipe row (<= 1199px): non-sticky, no curve, faint shadow with unclipped padding */
+@media (max-width: 1199px) {
+  .tallWrapper {
+    height: auto;
+  }
+
+  .stickyInner {
+    position: relative;
+    min-height: 0;
+    padding: 64px 0;
+  }
+
+  .curveSvg {
+    display: none;
+  }
+
+  .viewport {
+    overflow-x: auto;
+    overflow-y: visible;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scroll-padding-inline: 20px;
+    padding: 0;
+    scrollbar-width: none;
+  }
+
+  .viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .track {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    width: max-content;
+    gap: 18px;
+    padding: 12px 20px 32px;
+    transform: none !important;
+  }
+
+  .card {
+    flex: 0 0 clamp(290px, 42vw, 356px);
+    width: clamp(290px, 42vw, 356px);
+    border-color: rgba(123, 0, 71, 0.14);
+    box-shadow: 0 6px 16px rgba(123, 0, 71, 0.1);
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 767px) {
+  .stickyInner {
+    padding: 58px 0;
+  }
+
+  .track {
+    gap: 14px;
+    padding: 12px 20px 32px;
+  }
+
+  .card {
+    flex: 0 0 84vw;
+    max-width: 340px;
+    width: 84vw;
+    scroll-snap-align: center;
+  }
+}
+
+@media (max-height: 700px) and (min-width: 1200px) {
+  .stickyInner {
+    padding: 96px 0 22px;
+  }
+
+  .headerWrap {
+    margin-bottom: 16px;
+  }
+
+  .card {
+    width: 360px;
+  }
+
+  .cardTop {
+    padding: 16px 22px 14px;
+  }
+
+  .iconWrap {
+    width: 50px;
+    height: 50px;
+  }
+
+  .iconImg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .cardBody {
+    padding: 16px 22px 18px;
+    gap: 10px;
+  }
+
+  .cardTitle {
+    font-size: 26px;
+  }
+
+  .serviceLink {
+    padding: 7px 10px;
+    font-size: 12.5px;
+  }
+}

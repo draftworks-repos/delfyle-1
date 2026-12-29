@@ -1,0 +1,397 @@
+.section {
+  position: relative;
+  margin: 0;
+  padding: 88px 0;
+  border-radius: 0;
+  border: 0;
+  background: #ffffff;
+  overflow-x: clip;
+}
+
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.timelineWrap {
+  position: relative;
+  margin-top: 56px;
+}
+
+.connectorTrack {
+  position: absolute;
+  top: 26px;
+  left: 12.5%;
+  right: 12.5%;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(123, 0, 71, 0.14);
+  z-index: 0;
+  overflow: hidden;
+}
+
+.connectorFill {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #7b0047 0%, #b40068 55%, #e30077 100%);
+  transform-origin: left center;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.list {
+  position: relative;
+  z-index: 1;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.stepItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+}
+
+.node {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(123, 0, 71, 0.22);
+  background: #ffffff;
+  color: #7b0047;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  transition: background-color 0.38s ease, border-color 0.38s ease,
+    color 0.38s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nodeDone {
+  background: #7b0047;
+  border-color: #7b0047;
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+.card {
+  width: 100%;
+  flex: 1;
+  padding: 20px;
+  border-radius: 24px;
+  background-color: #ffffff;
+  background-image: linear-gradient(155deg, rgba(255, 232, 243, 0.44) 0%, rgba(255, 255, 255, 0) 68%);
+  border: 1px solid rgba(123, 0, 71, 0.11);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  text-align: left;
+  transition: border-color 0.35s ease;
+}
+
+.cardDone {
+  border-color: rgba(180, 0, 104, 0.38);
+}
+
+.miniStage {
+  position: relative;
+  height: 86px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #fff9fc;
+  border: 1px solid rgba(123, 0, 71, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Step 1: Chat message */
+.chatMock {
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  gap: 9px;
+  opacity: 0.42;
+  transform: translateY(8px);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+
+.cardDone .chatMock {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.chatAvatar {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #7b0047;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chatBubble {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 14px 14px 14px 4px;
+  background: #ffffff;
+  border: 1px solid rgba(123, 0, 71, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.chatTextLine {
+  height: 5px;
+  width: 92%;
+  border-radius: 999px;
+  background: rgba(123, 0, 71, 0.24);
+}
+
+.chatTextShort {
+  width: 58%;
+  background: rgba(180, 0, 104, 0.3);
+}
+
+/* Step 2: Checklist ticking */
+.checklistMock {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.checkRow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.checkCircle {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(123, 0, 71, 0.26);
+  background: #ffffff;
+  color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.28s ease, border-color 0.28s ease,
+    color 0.28s ease, transform 0.28s ease;
+}
+
+.checkRow1 .checkCircle {
+  transition-delay: 0.08s;
+}
+
+.checkRow2 .checkCircle {
+  transition-delay: 0.28s;
+}
+
+.checkRow3 .checkCircle {
+  transition-delay: 0.48s;
+}
+
+.cardDone .checkCircle {
+  background: #b40068;
+  border-color: #b40068;
+  color: #ffffff;
+  transform: scale(1.04);
+}
+
+.checkLine {
+  height: 5px;
+  width: 78%;
+  border-radius: 999px;
+  background: rgba(123, 0, 71, 0.16);
+}
+
+.checkLineMed {
+  width: 64%;
+}
+
+.checkLineShort {
+  width: 50%;
+}
+
+/* Step 3: File uploading */
+.uploadMock {
+  width: 100%;
+}
+
+.uploadIconRow {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.uploadChip {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 38px;
+  border-radius: 10px;
+  background: #f4e6f7;
+  border: 1px solid rgba(123, 0, 71, 0.16);
+  color: #7b0047;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(3px);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cardDone .uploadChip {
+  transform: translateY(0);
+}
+
+.uploadLines {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.uploadName {
+  width: 64%;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(123, 0, 71, 0.22);
+}
+
+.uploadTrack {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(123, 0, 71, 0.12);
+  overflow: hidden;
+}
+
+.uploadFill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #7b0047 0%, #e30077 100%);
+  transform-origin: left center;
+  transform: scaleX(0.08);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+}
+
+.cardDone .uploadFill {
+  transform: scaleX(1);
+}
+
+/* Step 4: Completed stamp */
+.stampMock {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stampSheet {
+  width: 78%;
+  height: 54px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid rgba(123, 0, 71, 0.12);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+}
+
+.stampLine {
+  width: 85%;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(123, 0, 71, 0.1);
+}
+
+.stampLineShort {
+  width: 55%;
+}
+
+.completedStamp {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1.5px solid #b40068;
+  background: #fff1f8;
+  color: #7b0047;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  transform: rotate(-8deg) scale(1.28);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0.14s,
+    opacity 0.28s ease 0.14s;
+}
+
+.cardDone .completedStamp {
+  opacity: 1;
+  transform: rotate(-5deg) scale(1);
+}
+
+.cardCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stepTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: 25px;
+  line-height: 1.1;
+  color: #2a0a1c;
+}
+
+.stepDesc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #5d384f;
+}
+
+@media (max-width: 960px) {
+  .connectorTrack {
+    display: none;
+  }
+
+  .list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+@media (max-width: 560px) {
+  .section {
+    padding: 72px 0;
+  }
+
+  .list {
+    grid-template-columns: 1fr;
+  }
+}

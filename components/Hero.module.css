@@ -1,0 +1,631 @@
+/* Header sits fully above the coloured rounded panel: ticker (30px) + progress (4px) + header (~56px) */
+.heroSection {
+  position: relative;
+  padding: 96px 0 52px;
+  background: #ffffff;
+  overflow-x: clip;
+}
+
+.panelWrap {
+  position: relative;
+  width: 100%;
+  --dash-hang: 220px;
+}
+
+/* Overflow-hidden rounded video box ends ~90% down the first screen (489px at 1366x650) */
+.videoBox {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: clamp(420px, calc(90svh - 96px), 660px);
+  border-radius: 28px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.bgVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.85;
+  z-index: 0;
+}
+
+/* Soft white radial gradient behind the text */
+.bgVeil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(
+    ellipse 64% 52% at 50% 28%,
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(255, 250, 253, 0.44) 54%,
+    rgba(255, 255, 255, 0.06) 100%
+  );
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 52px 28px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.copyWrap {
+  text-align: center;
+  max-width: 840px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Solid white badge starting with "1,500+", expanding after 1s so "businesses served" slides in */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 20px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(123, 0, 71, 0.14);
+  color: #7b0047;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.pillCount {
+  flex-shrink: 0;
+}
+
+.pillReveal {
+  display: inline-grid;
+  grid-template-columns: 0fr;
+  opacity: 0;
+  transition: grid-template-columns 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.42s ease 0.12s;
+}
+
+.pillExpanded .pillReveal {
+  grid-template-columns: 1fr;
+  opacity: 1;
+}
+
+.pillRevealInner {
+  overflow: hidden;
+  padding-left: 0;
+  transition: padding-left 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+  font-weight: 500;
+}
+
+.pillExpanded .pillRevealInner {
+  padding-left: 6px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: clamp(3rem, 5.8vw, 5.15rem);
+  line-height: 1.12;
+  padding-bottom: 0.12em;
+  letter-spacing: -0.02em;
+  color: #2a0a1c;
+  text-wrap: balance;
+}
+
+.wordUnit {
+  display: inline-block;
+  margin-right: 0.18em;
+}
+
+.wordUnit:last-child {
+  margin-right: 0;
+}
+
+.highlight {
+  color: #b40068;
+}
+
+.subtitle {
+  margin: 16px 0 30px;
+  max-width: 630px;
+  font-size: clamp(1rem, 1.3vw, 1.1rem);
+  line-height: 1.6;
+  color: #461e34;
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+.ctaRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* Big dashboard hanging half outside the rounded video box */
+.stageWrap {
+  position: relative;
+  width: min(1100px, 92vw);
+  margin-top: 44px;
+}
+
+.dashOuter {
+  width: 100%;
+  transform-origin: center center;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 212px minmax(0, 1fr);
+  border-radius: 26px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid rgba(123, 0, 71, 0.14);
+  box-shadow: 0 34px 72px -30px rgba(42, 10, 28, 0.24),
+    0 12px 26px -14px rgba(123, 0, 71, 0.14);
+}
+
+.dashboardMobile {
+  display: none;
+}
+
+.sidebar {
+  padding: 24px 18px;
+  background: linear-gradient(180deg, #fff5fa 0%, #f4eefb 100%);
+  border-right: 1px solid rgba(123, 0, 71, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sideLogo {
+  height: 24px;
+  width: auto;
+  object-fit: contain;
+  align-self: flex-start;
+}
+
+.sideLabel {
+  margin: 4px 0 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #82536e;
+}
+
+.sideNav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sideBtn {
+  width: 100%;
+  text-align: left;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 0;
+  background: transparent;
+  color: #4f203b;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.sideBtn:hover {
+  background: rgba(180, 0, 104, 0.08);
+  color: #7b0047;
+}
+
+.sideBtnActive {
+  background: #7b0047;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.dashMain {
+  padding: 24px 28px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.dashTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.dashHeadingRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dashTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 30px;
+  line-height: 1.1;
+  color: #2a0a1c;
+}
+
+.sampleTag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: #fff0f7;
+  border: 1px solid rgba(180, 0, 104, 0.2);
+  color: #b40068;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.dashMeta {
+  margin: 0;
+  font-size: 12.5px;
+  color: #7a5269;
+  font-weight: 500;
+}
+
+/* 4 clickable status blocks with progress bars */
+.statusGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.statusBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(123, 0, 71, 0.11);
+  background: #fffafd;
+  cursor: pointer;
+  text-align: left;
+}
+
+.statusBlock:hover {
+  border-color: rgba(180, 0, 104, 0.34);
+  background: #fff3f9;
+}
+
+.statusBlockActive {
+  border-color: #b40068;
+  background: #fff0f7;
+}
+
+.statusBlockLabel {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #6a3e58;
+  line-height: 1.2;
+}
+
+.statusBlockCount {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  line-height: 1;
+  color: #2a0a1c;
+}
+
+.statusBlockTrack {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: #f1e3ec;
+  overflow: hidden;
+}
+
+.statusBlockFill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.barIssued {
+  background: #1f8e57;
+}
+
+.barFiled {
+  background: #6c3FA8;
+}
+
+.barNeeded {
+  background: #d4006e;
+}
+
+.barScheduled {
+  background: #c77c12;
+}
+
+.tableWrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  text-align: left;
+  padding: 0 10px 9px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #82536e;
+  border-bottom: 1px solid rgba(123, 0, 71, 0.1);
+}
+
+.tableRow td {
+  padding: 10px 10px;
+  border-bottom: 1px solid rgba(123, 0, 71, 0.08);
+  vertical-align: middle;
+}
+
+.tableRow:last-child td {
+  border-bottom: 0;
+}
+
+.emptyCell {
+  text-align: center;
+  padding: 26px 12px !important;
+  font-size: 13px;
+  color: #6d435b;
+}
+
+.resetFilterBtn {
+  border: 0;
+  background: transparent;
+  color: #b40068;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.serviceCell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rowIconWrap {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: #fff4f9;
+  border: 1px solid rgba(123, 0, 71, 0.1);
+}
+
+.rowIcon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.serviceName {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #2a0a1c;
+}
+
+.serviceNote {
+  display: block;
+  font-size: 11.5px;
+  color: #764f66;
+}
+
+.categoryLabel {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #5b2e48;
+  white-space: nowrap;
+}
+
+.statusChip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.status_issued {
+  background: #eaf9f0;
+  color: #166e43;
+  border-color: rgba(22, 110, 67, 0.16);
+}
+
+.status_filed {
+  background: #efeaff;
+  color: #5b2c82;
+  border-color: rgba(91, 44, 130, 0.16);
+}
+
+.status_needed {
+  background: #fff0f4;
+  color: #b4004e;
+  border-color: rgba(180, 0, 78, 0.18);
+}
+
+.status_scheduled {
+  background: #fff6e6;
+  color: #9a5b08;
+  border-color: rgba(154, 91, 8, 0.18);
+}
+
+@media (max-width: 1140px) {
+  .heroSection {
+    padding: 98px 0 44px;
+  }
+}
+
+@media (max-height: 720px) and (min-width: 768px) {
+  .inner {
+    padding: 36px 28px 24px;
+  }
+
+  .subtitle {
+    margin: 12px 0 22px;
+  }
+
+  .stageWrap {
+    margin-top: 32px;
+  }
+}
+
+@media (max-width: 960px) {
+  .dashboard {
+    grid-template-columns: 180px minmax(0, 1fr);
+  }
+
+  .statusGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .heroSection {
+    padding: 98px 0 36px;
+  }
+
+  .panelWrap {
+    --dash-hang: 88px;
+  }
+
+  .videoBox {
+    border-radius: 22px;
+  }
+
+  .bgVideo {
+    object-position: left center;
+  }
+
+  .inner {
+    padding: 44px 16px 16px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 12px 0 24px;
+  }
+
+  .stageWrap {
+    width: 100%;
+    margin-top: 34px;
+  }
+
+  .dashboardDesktop {
+    display: none;
+  }
+
+  .dashboardMobile {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    padding: 20px;
+    border-radius: 22px;
+    background: #ffffff;
+    border: 1px solid rgba(123, 0, 71, 0.14);
+    box-shadow: 0 24px 48px -26px rgba(42, 10, 28, 0.22);
+  }
+
+  .mobileDashHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .mobileDashTitle {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 26px;
+    line-height: 1.1;
+    color: #2a0a1c;
+  }
+
+  .mobileStatusList {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .mobileStatusRow {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .mobileStatusMeta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .mobileStatusLabel {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #4f203b;
+  }
+
+  .mobileStatusCount {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    line-height: 1;
+    color: #2a0a1c;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pillReveal {
+    grid-template-columns: 1fr;
+    opacity: 1;
+    transition: none;
+  }
+
+  .pillRevealInner {
+    padding-left: 6px;
+    transition: none;
+  }
+}

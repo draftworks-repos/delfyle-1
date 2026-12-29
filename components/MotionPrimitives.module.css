@@ -1,0 +1,378 @@
+/* Section Heading */
+.headingWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 780px;
+}
+
+.alignCenter {
+  margin-left: auto;
+  margin-right: auto;
+  align-items: center;
+  text-align: center;
+}
+
+.alignLeft {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #b40068;
+}
+
+.eyebrowLight {
+  color: #ffd0e8;
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: clamp(2.45rem, 4.7vw, 4.1rem);
+  line-height: 1.11;
+  padding-bottom: 0.12em;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.headingBrand {
+  background: linear-gradient(120deg, #7b0047 0%, #b40068 52%, #e30077 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.headingLight {
+  background: linear-gradient(120deg, #ffffff 0%, #ffe3f2 55%, #ffb0d9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  max-width: 650px;
+  font-size: clamp(0.96rem, 1.2vw, 1.04rem);
+  line-height: 1.55;
+  color: #542d44;
+  text-wrap: balance;
+}
+
+.subtitleLight {
+  color: rgba(255, 240, 248, 0.9);
+}
+
+/* Still outer wrapper detects hover with zero flicker during magnetic movement */
+.btnWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.actionBtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 7px 7px 7px 22px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.size_sm {
+  padding: 6px 6px 6px 18px;
+  font-size: 13px;
+  gap: 10px;
+}
+
+/* Style A (bordered): border drawn on a separate ::after layer above fill so its color never changes on hover */
+.isBordered {
+  border: 0;
+}
+
+.isBordered::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid transparent;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.isBordered.variant_plum {
+  background: #7b0047;
+  color: #ffffff;
+}
+
+.isBordered.variant_plum::after {
+  border-color: #7b0047;
+}
+
+.isBordered.variant_white {
+  background: #ffffff;
+  color: #7b0047;
+}
+
+.isBordered.variant_white::after {
+  border-color: rgba(123, 0, 71, 0.24);
+}
+
+.isBordered.variant_outlineLight {
+  background: transparent;
+  color: #ffffff;
+}
+
+.isBordered.variant_outlineLight::after {
+  border-color: rgba(255, 255, 255, 0.58);
+}
+
+/* Style B (borderless): no border, no circle behind arrow, diagonal arrow + text roll on wrapper :hover */
+.isBorderless {
+  border: 0;
+  padding: 13px 22px 13px 24px;
+  gap: 10px;
+}
+
+.isBorderless.size_sm {
+  padding: 10px 18px 10px 20px;
+  gap: 8px;
+}
+
+.isBorderless.variant_plum {
+  background: #7b0047;
+  color: #ffffff;
+}
+
+.isBorderless.variant_white {
+  background: #ffffff;
+  color: #7b0047;
+}
+
+.isBorderless.variant_outlineLight {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+.actionBtn:focus-visible {
+  outline: 2px solid #e30077;
+  outline-offset: 3px;
+}
+
+.actionBtn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Expanding circle for bordered buttons — pointer-events: none to prevent flicker */
+.btnCircleExpand {
+  position: absolute;
+  right: 7px;
+  top: 50%;
+  width: 32px;
+  height: 32px;
+  margin-top: -16px;
+  border-radius: 50%;
+  transform: scale(1);
+  transform-origin: center center;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.size_sm .btnCircleExpand {
+  right: 6px;
+  width: 28px;
+  height: 28px;
+  margin-top: -14px;
+}
+
+.variant_plum .btnCircleExpand {
+  background: #ffffff;
+}
+
+.variant_white .btnCircleExpand {
+  background: #7b0047;
+}
+
+.variant_outlineLight .btnCircleExpand {
+  background: #ffffff;
+}
+
+.btnLabel {
+  position: relative;
+  z-index: 2;
+  line-height: 1.25;
+  pointer-events: none;
+}
+
+.btnArrowCircle {
+  position: relative;
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.size_sm .btnArrowCircle {
+  width: 28px;
+  height: 28px;
+}
+
+.variant_plum .btnArrowCircle {
+  color: #7b0047;
+}
+
+.variant_white .btnArrowCircle {
+  color: #ffffff;
+}
+
+.variant_outlineLight .btnArrowCircle {
+  color: #7b0047;
+}
+
+/* Style B roll-up label + diagonal flying icon triggered purely by :hover on still .btnWrap */
+.btnRollMask {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+  height: 1.3em;
+  line-height: 1.3em;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.btnRollStack {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(0);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btnRollItem {
+  display: block;
+  height: 1.3em;
+  line-height: 1.3em;
+  pointer-events: none;
+}
+
+.btnDiagMask {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  overflow: hidden;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.btnDiagOut,
+.btnDiagIn {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+  pointer-events: none;
+}
+
+.btnDiagOut {
+  transform: translate(0, 0);
+  opacity: 1;
+}
+
+.btnDiagIn {
+  transform: translate(-115%, 115%);
+  opacity: 0;
+}
+
+.btnWrap:hover .isBorderless:not(:disabled) .btnRollStack,
+.btnWrap:focus-within .isBorderless:not(:disabled) .btnRollStack {
+  transform: translateY(-50%);
+}
+
+.btnWrap:hover .isBorderless:not(:disabled) .btnDiagOut,
+.btnWrap:focus-within .isBorderless:not(:disabled) .btnDiagOut {
+  transform: translate(115%, -115%);
+  opacity: 0;
+}
+
+.btnWrap:hover .isBorderless:not(:disabled) .btnDiagIn,
+.btnWrap:focus-within .isBorderless:not(:disabled) .btnDiagIn {
+  transform: translate(0, 0);
+  opacity: 1;
+}
+
+.btnLoaderSlot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+
+.btnLoaderLottie {
+  width: 18px;
+  height: 18px;
+}
+
+.lottieSkeleton {
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 767px) {
+  .subtitle {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .actionBtn {
+    height: 40px;
+    font-size: 13px;
+    padding: 4px 4px 4px 18px;
+  }
+
+  .isBorderless,
+  .isBorderless.size_sm {
+    height: 40px;
+    font-size: 13px;
+    padding: 0 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btnRollStack,
+  .btnDiagOut,
+  .btnDiagIn {
+    transition: none;
+  }
+}

@@ -1,0 +1,334 @@
+.section {
+  position: relative;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+}
+
+/* Edge-to-edge rounded gradient panel; overflow-x: clip keeps sticky working */
+.scrollWrapper {
+  position: relative;
+  height: 205vh;
+  border-radius: 28px;
+  background: linear-gradient(155deg, #f8eefc 0%, #f1e5fb 48%, #ffedf6 100%);
+  overflow-x: clip;
+}
+
+.stickyStage {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 118px 0 36px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 42px;
+}
+
+.card {
+  position: relative;
+  height: min(440px, calc(100svh - 210px));
+  min-height: 360px;
+  border-radius: 26px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid rgba(123, 0, 71, 0.14);
+  box-shadow: 0 18px 36px -22px rgba(42, 10, 28, 0.18);
+}
+
+/* Rising wavy liquid surface — strictly behind content, never intercepts pointer events */
+.liquidWrap {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transform: translate3d(0, 104%, 0);
+  pointer-events: none;
+}
+
+.waveSvg {
+  position: absolute;
+  left: 0;
+  top: -24px;
+  width: 140%;
+  height: 28px;
+  display: block;
+  pointer-events: none;
+}
+
+.liquidBody {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 2px;
+  bottom: -140px;
+  pointer-events: none;
+}
+
+.cardLayer {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 32px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  pointer-events: none;
+}
+
+.cardLayerWhite {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  clip-path: inset(100% 0 0 0);
+  pointer-events: none;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.iconFrame {
+  width: 66px;
+  height: 66px;
+  border-radius: 18px;
+  background: #fff2f8;
+  border: 1px solid rgba(123, 0, 71, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.iconFrameWhite {
+  background: #ffffff;
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.iconImg {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+
+.cardNum {
+  font-family: var(--font-heading);
+  font-size: 32px;
+  line-height: 1;
+  color: rgba(123, 0, 71, 0.28);
+}
+
+.cardNumWhite {
+  color: rgba(255, 255, 255, 0.46);
+}
+
+.cardBody {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.cardTitle {
+  margin: 0 0 12px;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: clamp(2.05rem, 3vw, 2.75rem);
+  line-height: 1.04;
+  color: #2a0a1c;
+  text-wrap: balance;
+}
+
+.cardDesc {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #542d44;
+  max-width: 280px;
+}
+
+.textWhite {
+  color: #ffffff;
+}
+
+.textWhiteMuted {
+  color: rgba(255, 240, 248, 0.9);
+}
+
+.actionsSpacer {
+  height: 42px;
+  flex-shrink: 0;
+}
+
+/* Real interactive button bar always sits cleanly on top of the liquid & white text layer */
+.cardActionsOverlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  padding: 0 28px 28px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  pointer-events: auto;
+}
+
+/* Crisp contrast ring once card liquid reaches the button row */
+.cardActionsOverlay[data-submerged='true'] .wwdPrimaryBtn {
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.72), 0 8px 18px -10px rgba(42, 10, 28, 0.35);
+}
+
+.cardActionsOverlay[data-submerged='true'] .wwdSecondaryBtn {
+  box-shadow: 0 8px 18px -10px rgba(42, 10, 28, 0.35);
+}
+
+@media (max-width: 959px) {
+  .section {
+    padding: 0;
+    margin: 0;
+  }
+
+  .scrollWrapper {
+    height: auto;
+    border-radius: 28px;
+  }
+
+  .stickyStage {
+    position: relative;
+    min-height: 0;
+    padding: 64px 0;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 34px;
+    gap: 18px;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+  }
+
+  /* Base dark layer and clipped white layer share exact flex-start alignment so text overlaps pixel-for-pixel */
+  .cardLayer {
+    height: auto;
+    padding: 24px 24px 18px;
+    justify-content: flex-start;
+    gap: 18px;
+  }
+
+  .cardLayerWhite {
+    height: 100%;
+    padding: 24px 24px 18px;
+    justify-content: flex-start;
+    gap: 18px;
+    transition: clip-path 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .cardBody {
+    flex: 0 0 auto;
+    justify-content: flex-start;
+  }
+
+  .cardDesc {
+    max-width: none;
+  }
+
+  .actionsSpacer {
+    display: none;
+  }
+
+  .cardActionsOverlay {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    padding: 0 24px 24px;
+    margin-top: auto;
+  }
+
+  .liquidWrap {
+    transform: translate3d(0, 108%, 0);
+    transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .waveSvg {
+    transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .card[data-mobile-filled='true'] .liquidWrap {
+    transform: translate3d(0, -10%, 0);
+  }
+
+  .card[data-mobile-filled='true'] .waveSvg {
+    transform: translate3d(-25%, 0, 0);
+  }
+
+  .card[data-mobile-filled='true'] .cardLayerWhite {
+    clip-path: inset(0% 0 0 0);
+  }
+}
+
+/* Tablet (768 to 1199px): make fill animation 25% slower (1.6s -> 2.0s; 205vh -> 256vh) */
+@media (min-width: 768px) and (max-width: 959px) {
+  .cardLayerWhite {
+    transition-duration: 2s;
+  }
+
+  .liquidWrap,
+  .waveSvg {
+    transition-duration: 2s;
+  }
+}
+
+@media (min-width: 960px) and (max-width: 1199px) {
+  .scrollWrapper {
+    height: 256vh;
+  }
+}
+
+@media (max-height: 700px) and (min-width: 960px) {
+  .stickyStage {
+    padding: 108px 0 24px;
+  }
+
+  .grid {
+    margin-top: 28px;
+  }
+
+  .card {
+    height: min(390px, calc(100svh - 220px));
+    min-height: 316px;
+  }
+
+  .cardLayer {
+    padding: 24px 24px 20px;
+  }
+
+  .cardActionsOverlay {
+    padding: 0 24px 20px;
+  }
+}

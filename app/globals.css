@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+:root {
+  --delfyle-plum: #7b0047;
+  --delfyle-magenta: #b40068;
+  --delfyle-pink: #e30077;
+  --delfyle-dark: #2a0a1c;
+  --delfyle-muted: #623e54;
+  --delfyle-light-pink: #fff2f8;
+  --delfyle-light-purple: #f4eefb;
+  --delfyle-white: #ffffff;
+  --delfyle-border: rgba(123, 0, 71, 0.12);
+  --delfyle-border-strong: rgba(123, 0, 71, 0.24);
+  --delfyle-gradient: linear-gradient(120deg, #7b0047 0%, #b40068 50%, #e30077 100%);
+  --font-heading: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
+  --font-body: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #ffffff;
+  color: var(--delfyle-dark);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+section[id] {
+  scroll-margin-top: 100px;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--delfyle-pink);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
