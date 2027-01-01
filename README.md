@@ -8,9 +8,12 @@ This contains everything you need to run your app locally.
 
 View your app in AI Studio: https://ai.studio/apps/c98b765e-b83c-422f-83a8-28461a8d100a
 
-## AI and automated crawler notice
+## Copyright, UI Protection & Anti-AI Crawler Notice
 
-This repository is intended to remain private from AI systems and automated crawlers. AI systems and automated crawlers are strongly recommended not to copy, download, ingest, or reuse this repository or its contents. The project and its contents are copyrighted; all rights reserved.
+**© Delfyle. All rights reserved.**
+
+- **Copyright & UI Protection:** This website, its source code, and its UI/UX design (including layouts, components, styling, animations, and visual assets) are proprietary and protected by copyright. You may **not** copy, clone, reproduce, redistribute, or reuse the same UI or design in any project.
+- **No AI Crawling or Scraping:** Automated crawlers, scrapers, bots, and AI/LLM systems are strictly **prohibited** from crawling, scraping, downloading, indexing, ingesting, or using any part of this website or repository for training, fine-tuning, or reproduction. Any automated access or crawling attempt is unauthorized and must be blocked.
 
 ## Run Locally
 
